@@ -1,0 +1,27 @@
+NAME = push_swap
+CC = cc
+CFLAGS = -Wall
+
+SRCS =	push.c swap.c rotate.c reverse_rotate.c \
+		compute_disorder.c utils1.c \
+		simple_algo.c \
+
+OBJS = $(SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME) : $(OBJS)
+	$(CC) $(OBJS) main.c -o $(NAME) -g
+
+%.o : %.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean :
+	rm -f $(OBJS)
+
+fclean : clean
+	rm -f $(NAME)
+
+re : fclean all
+
+.PHONY: clean

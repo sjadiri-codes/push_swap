@@ -3,12 +3,15 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdio.h>
 
 typedef struct s_stack
 {
 	int				value;
 	struct s_stack	*next;
 }	t_stack;
+
+void	my_algo(t_stack **stack_a, int *count_moves);
 
 void	swap(t_stack **top);
 void	swap_swap(t_stack **stack_a, t_stack **stack_b);
@@ -30,5 +33,8 @@ void	reverse_rotate_b(t_stack **stack_b);
 void	reverse_rotate_rotate(t_stack **stack_a, t_stack **stack_b);
 
 double	compute_disorder(t_stack *stack);
+
+int		ft_atoi(const char *nptr);
+void	ft_lstadd_back(t_stack **lst, t_stack *new);
 
 #endif
