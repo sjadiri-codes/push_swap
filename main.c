@@ -119,8 +119,8 @@ int main(int argc, char **argv)
 	my_algo(&stack_a, &count_moves);
 
 	printf("\nmoves = %d\n", count_moves);
-	printf("\nStack after sorting\n");
+	/*printf("\nStack after sorting\n");
 	print_stack(stack_a);
-
+*/
 	return (0);
 }

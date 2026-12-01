@@ -36,5 +36,6 @@ double	compute_disorder(t_stack *stack);
 
 int		ft_atoi(const char *nptr);
 void	ft_lstadd_back(t_stack **lst, t_stack *new);
+size_t	get_stack_size(t_stack *stack);
 
 #endif

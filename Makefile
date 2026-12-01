@@ -1,6 +1,6 @@
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall -Wall -Wextra
+CFLAGS = -Wall -Wextra -Werror
 
 SRCS =	push.c swap.c rotate.c reverse_rotate.c \
 		compute_disorder.c utils1.c \
