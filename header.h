@@ -27,4 +27,6 @@ void rotate_a_b(t_stack **stack_a, t_stack **stack_b);
 void reverse_rotate(t_stack **stack);
 void reverse_rotate_a_b(t_stack **stack_a, t_stack **stack_b);
 
+void    insertion_sort(t_stack **stack_a, t_stack **stack_b);
+
 #endif

@@ -8,7 +8,7 @@ int main(int argc, char **argv)
 	t_stack *head;
 	t_stack *current;
 
-	current = head;
+	
 	i = 1;
 	if (argc < 2)
 	{
@@ -16,6 +16,7 @@ int main(int argc, char **argv)
 		return (0);
 	}
 	head = NULL;
+	current = head;
 	while (i < argc)
 	{
 		res = ft_atoi(argv[i]);
@@ -33,30 +34,19 @@ int main(int argc, char **argv)
 	}
 
 		// ######### CREATE STACK B  ##########||
-		int a = 3, b = 2, c = 1;            
-	 	t_stack *stack_b;                           
-	 	stack_b = ft_lstnew(&a);            
-	 	stack_b->next = ft_lstnew(&b);      
-	 	stack_b->next->next = ft_lstnew(&c);
-		t_stack *current2 = stack_b;
+		// int a = 3, b = 2, c = 1;            
+	t_stack *stack_b;
+	stack_b = NULL;                       
+	 	// stack_b = ft_lstnew(&a);            
+	 	// stack_b->next = ft_lstnew(&b);      
+	 	// stack_b->next->next = ft_lstnew(&c);
+		// t_stack *current2 = stack_b;
 		//#####################################||
 	current = head;
-
-	// reverse_rotate(&current);
-	push_b(&current, &current2);
-	push_b(&current, &current2);
-	push_b(&current, &current2);
-	// while (current2->next != NULL)
-	// {
-	// 	printf("%d\n", current2->value);
-	// 	current2 = current2->next;
-	// }
-	// printf("%d\n", current2->value);
-
+	insertion_sort(&current, &stack_b);
 	// -------------------------------------//
-	printf("\n-------------------------------------\n");
+	// printf("\n-------------------------------------\n");
 	
-
 	while (current->next != NULL)
 	{
 		printf("%d\n", current->value);
@@ -71,3 +61,7 @@ int main(int argc, char **argv)
 
 
 // ==========================> CREATING A LINKED LIST
+
+
+
+// ./push_swap "3 2 53 8" 20 32 8

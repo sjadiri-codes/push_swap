@@ -23,7 +23,7 @@ void rotate_a_b(t_stack **stack_a, t_stack **stack_b)
     rotate(stack_b);
 }
 
-void reverse_rotate(t_stack **stack)
+void reverse_rotate(t_stack **stack) // reverese rotate a or b, it work with both stacks.
 {
     t_stack *last_node;
     t_stack *before_last;
