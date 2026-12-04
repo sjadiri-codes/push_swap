@@ -113,14 +113,24 @@ int main(int argc, char **argv)
 		i++;
 	}
 
-	printf("Stack before sorting\n\n");
+	set_indexes_and_chunks(stack_a);
+
+	t_stack	*tmp = stack_a;
+	while (stack_a)
+	{
+		printf("element = %d, index = %d, chunk = %d\n", stack_a->value, stack_a->index, stack_a->chunk);
+		stack_a = stack_a->next;
+	}
+
+	stack_a = tmp;
+	printf("\nStack before sorting\n\n");
 	print_stack(stack_a);
 
-	my_algo(&stack_a, &count_moves);
+	simple_sort(&stack_a, &count_moves);
 
 	printf("\nmoves = %d\n", count_moves);
-	/*printf("\nStack after sorting\n");
+	printf("\nStack after sorting\n");
 	print_stack(stack_a);
-*/
+
 	return (0);
 }

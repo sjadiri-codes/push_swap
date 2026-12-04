@@ -4,7 +4,8 @@ CFLAGS = -Wall -Wextra -Werror
 
 SRCS =	push.c swap.c rotate.c reverse_rotate.c \
 		compute_disorder.c utils1.c \
-		simple_algo.c \
+		simple_sort.c \
+		init_indexes_chunks.c \
 
 OBJS = $(SRCS:.c=.o)
 

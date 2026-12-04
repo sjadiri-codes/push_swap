@@ -5,13 +5,19 @@
 # include <stdlib.h>
 # include <stdio.h>
 
+// size = 20
 typedef struct s_stack
 {
 	int				value;
+	int				index;
+	int				chunk;
 	struct s_stack	*next;
 }	t_stack;
 
-void	my_algo(t_stack **stack_a, int *count_moves);
+void	simple_sort(t_stack **stack_a, int *count_moves);
+
+// medium sort prototypes
+void	set_indexes_and_chunks(t_stack *stack_a);
 
 void	swap(t_stack **top);
 void	swap_swap(t_stack **stack_a, t_stack **stack_b);
@@ -37,5 +43,7 @@ double	compute_disorder(t_stack *stack);
 int		ft_atoi(const char *nptr);
 void	ft_lstadd_back(t_stack **lst, t_stack *new);
 size_t	get_stack_size(t_stack *stack);
+int		get_min_number(t_stack *stack);
+int		check_sorting(t_stack *stack_a);
 
 #endif

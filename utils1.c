@@ -24,6 +24,31 @@ int	ft_atoi(const char *nptr)
 	return (n * sign);
 }
 
+int	check_sorting(t_stack *stack_a)
+{
+	while (stack_a && stack_a->next)
+	{
+		if (stack_a->value > stack_a->next->value)
+			return (0);
+		stack_a = stack_a->next;
+	}
+	return (1);
+}
+
+int	get_min_number(t_stack *stack)
+{
+	int	min;
+
+	min = stack->value;
+	while (stack)
+	{
+		if (stack->value < min)
+			min = stack->value;
+		stack = stack->next;
+	}
+	return (min);
+}
+
 void	ft_lstadd_back(t_stack **lst, t_stack *new)
 {
 	t_stack	*head;
