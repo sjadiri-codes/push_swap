@@ -11,7 +11,7 @@ static int	chunk_found_in_stack(t_stack *stack_a, int chunk)
 	return (0);
 }
 
-static void	push_chunks(t_stack **st_a, t_stack **st_b, int len, int *moves)
+static void	push_chunks(t_stack **st_a, t_stack **st_b, int len, t_counter *ops)
 {
 	int	chunk;
 
@@ -24,13 +24,13 @@ static void	push_chunks(t_stack **st_a, t_stack **st_b, int len, int *moves)
 			{
 				push_b(st_a, st_b);
 				printf("pb\n");
-				(*moves)++;
+				(ops->pb)++;
 			}
 			else
 			{
 				rotate_a(st_a);
 				printf("ra\n");
-				(*moves)++;
+				(ops->ra)++;
 			}
 			if (!chunk_found_in_stack(*st_a, chunk))
 				break ;
@@ -39,7 +39,7 @@ static void	push_chunks(t_stack **st_a, t_stack **st_b, int len, int *moves)
 	}
 }
 
-static void	return_chunks_to_stack_a(t_stack **stack_a, t_stack *stack_b, int *moves)
+static void	ret_to_stack_a(t_stack **stack_a, t_stack *stack_b, t_counter *ops)
 {
 	size_t	b_len;
 	int		max_num;
@@ -58,27 +58,28 @@ static void	return_chunks_to_stack_a(t_stack **stack_a, t_stack *stack_b, int *m
 			{
 				reverse_rotate_b(&stack_b);
 				printf("rrb\n");
+				(ops->rrb)++;
 			}
 			else
 			{
 				rotate_b(&stack_b);
 				printf("rb\n");
+				(ops->rb)++;
 			}
-			(*moves)++;
 		}
-		(*moves)++;
 		push_a(stack_a, &stack_b);
 		printf("pa\n");
+		(ops->pa)++;
 	}
 	while (stack_b)
 	{
-		(*moves)++;
+		(ops->pa)++;
 		push_a(stack_a, &stack_b);
 		printf("pa\n");
 	}
 }
 
-void	medium_sort(t_stack **stack_a, int *count_moves)
+void	medium_sort(t_stack **stack_a, t_counter *ops)
 {
 	t_stack	*stack_b;
 	int		chunks_len;
@@ -87,6 +88,6 @@ void	medium_sort(t_stack **stack_a, int *count_moves)
 	if (compute_disorder(*stack_a) == 0)
 		return ;
 	set_indexes_and_chunks(*stack_a, &chunks_len);
-	push_chunks(stack_a, &stack_b, chunks_len, count_moves);
-	return_chunks_to_stack_a(stack_a, stack_b, count_moves);
+	push_chunks(stack_a, &stack_b, chunks_len, ops);
+	ret_to_stack_a(stack_a, stack_b, ops);
 }

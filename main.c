@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "push_swap.h"
 
 void	print_stack(t_stack *stack)
@@ -10,62 +9,53 @@ void	print_stack(t_stack *stack)
 	}
 }
 
-size_t	get_stack_size(t_stack *stack)
+static int	strcmp(char *s1, char *s2)
 {
-	size_t	size;
-
-	size = 0;
-	while (stack)
+	while (*s1 && *s2 && *s1 == *s2)
 	{
-		size++;
-		stack = stack->next;
+		s1++;
+		s2++;
 	}
-	return (size);
+	if (!*s1 && !*s2)
+		return (1);
+	return (0);
 }
 
-void	free_stack(t_stack *top)
+void	check_flags(t_flags *flags, char **argv)
 {
-	t_stack	*tmp;
+	int	i;
 
-	if (!top)
-		return ;
-	while (top)
+	i = 1;
+	while (argv[i] && i < 3)
 	{
-		tmp = top;
-		top = top->next;
-		free(tmp);
+		if (strcmp(argv[i], "--simple"))
+			flags->simple = 1;
+		else if (strcmp(argv[i], "--medium"))
+			flags->medium = 1;
+		else if (strcmp(argv[i], "--complex"))
+			flags->complex = 1;
+		else if (strcmp(argv[i], "--adaptive"))
+			flags->adaptive = 1;
+		else if (strcmp(argv[i], "--bench"))
+			flags->bench = 1;
+		i++;
 	}
 }
 
-t_stack	*lstnew(int value)
-{
-	t_stack	*node;
-
-	node = malloc(sizeof(t_stack));
-	if (!node)
-		return (NULL);
-	node->value = value;
-	node->next = NULL;
-	return (node);
-}
-
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	t_stack		*stack_a;
 	t_flags		flags;
 	t_counter	ops;
-
-	set_flags_to_zero(&flags);
-	set_counter_to_zero(&ops);
-
-	printf("%d\n", flags.medium);
-	printf("%d\n", ops.rra);
 
 	if (argc < 2)
 	{
 		write(2, "Error\n", 6);
 		return (0);
 	}
+	set_flags_to_zero(&flags);
+	set_counter_to_zero(&ops);
+	check_flags(&flags, argv);
 	stack_a = NULL;
 	int i = 1;
 	while (i < argc)

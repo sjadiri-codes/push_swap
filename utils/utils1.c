@@ -24,6 +24,20 @@ void	set_counter_to_zero(t_counter *counter)
 	counter->rrr = 0;
 }
 
+void	free_stack(t_stack *top)
+{
+	t_stack	*tmp;
+
+	if (!top)
+		return ;
+	while (top)
+	{
+		tmp = top;
+		top = top->next;
+		free(tmp);
+	}
+}
+
 int	my_sqrt(size_t n)
 {
 	size_t	i;
@@ -55,7 +69,7 @@ int	ft_atoi(const char *nptr)
 	}
 	n = 0;
 	while (nptr[i] >= '0' && nptr[i] <= '9')
-	{	
+	{
 		n = n * 10 + (nptr[i] - '0');
 		i++;
 	}
@@ -102,6 +116,19 @@ int	get_max_number(t_stack *stack)
 	return (max);
 }
 
+size_t	get_stack_size(t_stack *stack)
+{
+	size_t	size;
+
+	size = 0;
+	while (stack)
+	{
+		size++;
+		stack = stack->next;
+	}
+	return (size);
+}
+
 int	get_min_number(t_stack *stack)
 {
 	int	min;
@@ -114,6 +141,18 @@ int	get_min_number(t_stack *stack)
 		stack = stack->next;
 	}
 	return (min);
+}
+
+t_stack	*lstnew(int value)
+{
+	t_stack	*node;
+
+	node = malloc(sizeof(t_stack));
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->next = NULL;
+	return (node);
 }
 
 void	ft_lstadd_back(t_stack **lst, t_stack *new)

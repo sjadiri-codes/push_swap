@@ -37,10 +37,10 @@ typedef struct s_counter
 	int	rrr;
 }	t_counter;
 
-void	simple_sort(t_stack **stack_a, int *count_moves);
+void	simple_sort(t_stack **stack_a, t_counter *ops);
 
 // medium sort prototypes
-void	medium_sort(t_stack **stack_a, int *count_moves);
+void	medium_sort(t_stack **stack_a, t_counter *ops);
 void	set_indexes_and_chunks(t_stack *stack_a, int *last_chunk);
 
 void	swap(t_stack **top);
@@ -67,7 +67,9 @@ double	compute_disorder(t_stack *stack);
 char	**ft_split(char const *s);
 int		ft_atoi(const char *nptr);
 void	ft_lstadd_back(t_stack **lst, t_stack *new);
+t_stack	*lstnew(int value);
 size_t	get_stack_size(t_stack *stack);
+void	free_stack(t_stack *top);
 int		get_min_number(t_stack *stack);
 int		get_max_number(t_stack *stack);
 int		check_sorting(t_stack *stack_a);
