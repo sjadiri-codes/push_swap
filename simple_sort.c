@@ -1,24 +1,9 @@
 #include "push_swap.h"
 
-int	get_index(t_stack *stack_a, int min)
-{
-	int	i;
-
-	i = 0;
-	while (stack_a)
-	{
-		if (stack_a->value == min)
-			return (i);
-		stack_a = stack_a->next;
-		i++;
-	}
-	return (i);
-}
-
 void	simple_sort(t_stack **stack_a, int *count_moves)
 {
-	int		min;
 	t_stack	*stack_b;
+	int		min;
 	int		size;
 	int		index;
 

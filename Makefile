@@ -1,11 +1,13 @@
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall
 
-SRCS =	push.c swap.c rotate.c reverse_rotate.c \
-		compute_disorder.c utils1.c \
+SRCS =	operations/push.c operations/swap.c operations/rotate.c operations/reverse_rotate.c \
+		compute_disorder.c utils/utils1.c \
 		simple_sort.c \
 		init_indexes_chunks.c \
+		medium_sort.c \
+		split.c \
 
 OBJS = $(SRCS:.c=.o)
 

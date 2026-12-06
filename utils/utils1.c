@@ -1,4 +1,42 @@
-#include "push_swap.h"
+#include "../push_swap.h"
+
+void	set_flags_to_zero(t_flags *flags)
+{
+	flags->simple = 0;
+	flags->medium = 0;
+	flags->complex = 0;
+	flags->adaptive = 0;
+	flags->bench = 0;
+}
+
+void	set_counter_to_zero(t_counter *counter)
+{
+	counter->sa = 0;
+	counter->sb = 0;
+	counter->ss = 0;
+	counter->pa = 0;
+	counter->pb = 0;
+	counter->ra = 0;
+	counter->rb = 0;
+	counter->rr = 0;
+	counter->rra = 0;
+	counter->rrb = 0;
+	counter->rrr = 0;
+}
+
+int	my_sqrt(size_t n)
+{
+	size_t	i;
+
+    i = 1;
+    while (i <= n / i)
+	{
+		if (i == n / i)
+			return (i);
+		i++;
+	}
+    return (i - 1);
+}
 
 int	ft_atoi(const char *nptr)
 {
@@ -33,6 +71,35 @@ int	check_sorting(t_stack *stack_a)
 		stack_a = stack_a->next;
 	}
 	return (1);
+}
+
+int	get_index(t_stack *stack_a, int num)
+{
+	int	i;
+
+	i = 0;
+	while (stack_a)
+	{
+		if (stack_a->value == num)
+			return (i);
+		stack_a = stack_a->next;
+		i++;
+	}
+	return (i);
+}
+
+int	get_max_number(t_stack *stack)
+{
+	int	max;
+
+	max = stack->value;
+	while (stack)
+	{
+		if (stack->value > max)
+			max = stack->value;
+		stack = stack->next;
+	}
+	return (max);
 }
 
 int	get_min_number(t_stack *stack)
