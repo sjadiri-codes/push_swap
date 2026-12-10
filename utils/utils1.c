@@ -1,15 +1,12 @@
 #include "../push_swap.h"
 
-void	set_flags_to_zero(t_flags *flags)
+void	set_flags(t_flags *flags)
 {
-	flags->simple = 0;
-	flags->medium = 0;
-	flags->complex = 0;
-	flags->adaptive = 0;
+	flags->strategy = adaptive;
 	flags->bench = 0;
 }
 
-void	set_counter_to_zero(t_counter *counter)
+void	set_counters(t_counter *counter)
 {
 	counter->sa = 0;
 	counter->sb = 0;
@@ -22,6 +19,16 @@ void	set_counter_to_zero(t_counter *counter)
 	counter->rra = 0;
 	counter->rrb = 0;
 	counter->rrr = 0;
+}
+
+void	free_arr_split(char **res)
+{
+	int	i;
+
+	i = 0;
+	while (res[i])
+		free(res[i++]);
+	free(res);
 }
 
 void	free_stack(t_stack *top)
@@ -42,38 +49,70 @@ int	my_sqrt(size_t n)
 {
 	size_t	i;
 
-    i = 1;
-    while (i <= n / i)
+	i = 1;
+	while (i <= n / i)
 	{
 		if (i == n / i)
 			return (i);
 		i++;
 	}
-    return (i - 1);
+	return (i - 1);
 }
 
-int	ft_atoi(const char *nptr)
+int	ft_atoi_checker(const char *str, int *res)
 {
 	int		i;
 	int		sign;
 	long	n;
 
 	i = 0;
-	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
+	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
 		i++;
 	sign = 1;
-	if (nptr[i] == '-' || nptr[i] == '+')
+	if (str[i] == '-' || str[i] == '+')
 	{
-		if (nptr[i++] == '-')
+		if (str[i++] == '-')
 			sign = -1;
 	}
+	if (!str[i])
+		return (0);
 	n = 0;
-	while (nptr[i] >= '0' && nptr[i] <= '9')
+	while (str[i] >= '0' && str[i] <= '9')
 	{
-		n = n * 10 + (nptr[i] - '0');
-		i++;
+		n = n * 10 + (str[i++] - '0');
+		if ((sign == 1 && n > INT_MAX) || (sign == -1 && -n < INT_MIN))
+			return (0);
 	}
-	return (n * sign);
+	if (str[i] && !(str[i] >= '0' && str[i] <= '9'))
+		return (0);
+	*res = n * sign;
+	return (1);
+}
+
+void	ft_error(void)
+{
+	write(2, "Error\n", 6);
+	exit(EXIT_FAILURE);
+}
+
+int	check_duplicate(t_stack *stack_a)
+{
+	t_stack	*i;
+	t_stack	*j;
+
+	i = stack_a;
+	while (i)
+	{
+		j = i->next;
+		while (j)
+		{
+			if (i->value == j->value)
+				return (0);
+			j = j->next;
+		}
+		i = i->next;
+	}
+	return (1);
 }
 
 int	check_sorting(t_stack *stack_a)
