@@ -5,9 +5,10 @@ CFLAGS = -Wall
 SRCS =	operations/push.c operations/swap.c operations/rotate.c operations/reverse_rotate.c \
 		compute_disorder.c \
 		utils/utils1.c \
-		simple_sort.c medium_sort.c \
+		simple_sort.c medium_sort.c adaptive.c\
 		init_indexes_chunks.c \
 		split.c \
+		parsing.c
 
 OBJS = $(SRCS:.c=.o)
 
