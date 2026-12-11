@@ -4,6 +4,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
+# include <stdarg.h>
 # include <stdio.h>
 
 typedef struct s_stack
@@ -95,5 +96,7 @@ void	parse_inputs(t_stack **stack_a, int start, int argc, char **argv);
 int		check_flags(t_flags *flags, char **argv);
 int		check_duplicate(t_stack *stack_a);
 void	ft_error(void);
+
+int		mini_printf(const char *fmt, ...);
 
 #endif

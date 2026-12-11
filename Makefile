@@ -8,7 +8,8 @@ SRCS =	operations/push.c operations/swap.c operations/rotate.c operations/revers
 		simple_sort.c medium_sort.c adaptive.c\
 		init_indexes_chunks.c \
 		split.c \
-		parsing.c
+		parsing.c \
+		mini_printf.c
 
 OBJS = $(SRCS:.c=.o)
 

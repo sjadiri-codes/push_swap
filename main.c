@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void	select_strategy(t_stack **stack_a, t_counter *ops, t_flags *flags, double disorder)
+static void	strategy_selection(t_stack **stack_a, t_counter *ops, t_flags *flags, double disorder)
 {
 	if (flags->strategy == simple)
 		simple_sort(stack_a, ops);
@@ -28,7 +28,7 @@ int	main(int argc, char **argv)
 	start = check_flags(&flags, argv);
 	parse_inputs(&stack_a, start, argc, argv);
 	disorder = compute_disorder(stack_a);
-	select_strategy(&stack_a, &ops, &flags, disorder);
+	strategy_selection(&stack_a, &ops, &flags, disorder);
 	free_stack(stack_a);
 	return (0);
 }
