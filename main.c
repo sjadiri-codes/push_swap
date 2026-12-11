@@ -69,7 +69,7 @@ int	main(int argc, char **argv)
 	start = check_flags(&flags, argv);
 	parse_inputs(&stack_a, start, argc, argv);
 	disorder = compute_disorder(stack_a);
-	strategy_selection(&stack_a, &ops, &flags, disorder);
+	strategy(&stack_a, &ops, &flags, disorder);
 	if (flags.bench)
 		benchmark(&flags, &ops, disorder);
 	free_stack(stack_a);
