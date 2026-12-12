@@ -1,10 +1,5 @@
 #include "push_swap.h"
 
-static int	ft_putchar(char c)
-{
-	return (write(2, &c, 1));
-}
-
 static int	ft_putstr(const char *str)
 {
 	size_t	len;
@@ -41,7 +36,6 @@ static int	ft_putnbr(int dec)
 			return (-1);
 	}
 	ret_value = write(2, &(char){dec % 10 + '0'}, 1);
-	ret_value = ft_putchar(dec % 10 + '0');
 	if (ret_value == -1)
 		return (-1);
 	return (res + 1);
@@ -64,12 +58,6 @@ static int	ft_putdouble(double num)
 	decimal[0] = '.';
 	decimal[1] = b / 10 + '0';
 	decimal[2] = b % 10 + '0';
-	decimal[0] = '.';
-	decimal[1] = b / 10 + '0';
-	decimal[2] = b % 10 + '0';
-	res = ft_putnbr(a);
-	if (res == -1)
-		return (-1);
 	if (write(2, decimal, 3) != 3)
 		return (-1);
 	return (res + 3);
