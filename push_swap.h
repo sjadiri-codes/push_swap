@@ -4,6 +4,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
+# include <stdarg.h>
 # include <stdio.h>
 
 typedef struct s_stack
@@ -44,12 +45,10 @@ typedef struct s_counter
 }	t_counter;
 
 void	simple_sort(t_stack **stack_a, t_counter *ops);
-
-// medium sort prototypes
 void	medium_sort(t_stack **stack_a, t_counter *ops);
-void	set_indexes_and_chunks(t_stack *stack_a, int *last_chunk);
-
 void	adaptive_sort(t_stack **stack_a, t_counter *ops, double disorder);
+
+void	set_indexes_and_chunks(t_stack *stack_a, int *last_chunk);
 
 void	swap(t_stack **top);
 void	swap_swap(t_stack **stack_a, t_stack **stack_b);
@@ -95,5 +94,7 @@ void	parse_inputs(t_stack **stack_a, int start, int argc, char **argv);
 int		check_flags(t_flags *flags, char **argv);
 int		check_duplicate(t_stack *stack_a);
 void	ft_error(void);
+
+int		mini_printf(const char *fmt, ...);
 
 #endif
