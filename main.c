@@ -12,25 +12,6 @@ static void	strategy(t_stack **st_a, t_counter *ops, t_flags *flags, double d)
 		adaptive_sort(st_a, ops, d);
 }
 
-static int	get_total_ops(t_counter *ops)
-{
-	int	total;
-
-	total = 0;
-	total += ops->sa;
-	total += ops->sb;
-	total += ops->ss;
-	total += ops->pa;
-	total += ops->pb;
-	total += ops->ra;
-	total += ops->rb;
-	total += ops->rr;
-	total += ops->rra;
-	total += ops->rrb;
-	total += ops->rrr;
-	return (total);
-}
-
 static void	benchmark(t_flags *flags, t_counter *ops, double disorder)
 {
 	mini_printf("[bench] disorder:  %f%%\n", disorder * 100);
@@ -49,8 +30,33 @@ static void	benchmark(t_flags *flags, t_counter *ops, double disorder)
 	mini_printf("[bench] total_ops:  %d\n", get_total_ops(ops));
 	mini_printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
 		ops->sa, ops->sb, ops->ss, ops->pa, ops->pb);
-	mini_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n",
-		ops->ra, ops->rb, ops->rr, ops->rra, ops->rrb, ops->rrr);
+	mini_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  ",
+		ops->ra, ops->rb, ops->rr, ops->rra, ops->rrb);
+	mini_printf("rrr:  %d\n", ops->rrr);
+}
+
+static int	check_flags(t_flags *flags, char **argv)
+{
+	int	i;
+
+	i = 1;
+	while (i <= 2 && argv[i])
+	{
+		if (is_equal(argv[i], "--simple"))
+			flags->strategy = simple;
+		else if (is_equal(argv[i], "--medium"))
+			flags->strategy = medium;
+		else if (is_equal(argv[i], "--complex"))
+			flags->strategy = complex;
+		else if (is_equal(argv[i], "--adaptive"))
+			flags->strategy = adaptive;
+		else if (is_equal(argv[i], "--bench"))
+			flags->bench = 1;
+		else
+			return (i);
+		i++;
+	}
+	return (i);
 }
 
 int	main(int argc, char **argv)
@@ -63,7 +69,7 @@ int	main(int argc, char **argv)
 
 	stack_a = NULL;
 	if (argc < 2)
-		ft_error();
+		return (0);
 	set_counters(&ops);
 	set_flags(&flags);
 	start = check_flags(&flags, argv);

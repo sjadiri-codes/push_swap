@@ -29,12 +29,21 @@ void	simple_sort(t_stack **stack_a, t_counter *ops)
 	int		index;
 
 	stack_b = NULL;
+	if (!*stack_a)
+		return ;
 	while ((*stack_a)->next)
 	{
 		min = get_min_number(*stack_a);
 		index = get_index(*stack_a, min);
 		if (check_sorting(*stack_a))
 			break ;
+		if (get_stack_size(*stack_a) == 2 && compute_disorder(*stack_a) == 1)
+		{
+			swap_a(stack_a);
+			mini_printf("sa\n");
+			(ops->sa)++;
+			break ;
+		}
 		find_min(stack_a, ops, min, index);
 		push_b(stack_a, &stack_b);
 		printf("pb\n");

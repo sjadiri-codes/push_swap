@@ -14,40 +14,40 @@ static int	find_new_min(t_stack *stack, long last_min)
 	return (min);
 }
 
-void	set_indexes_and_chunks(t_stack *stack_a, int *chunks_len)
+static void	find_and_set(t_stack *head, int min, int index, int chunk)
 {
-	t_stack *head;
+	while (head)
+	{
+		if (head->value == min)
+		{
+			head->index = index;
+			head->chunk = chunk;
+		}
+		head = head->next;
+	}
+}
+
+void	set_indexes_and_chunks(t_stack *stack_a, int *chunk)
+{
 	size_t	index;
 	size_t	n;
 	int		min;
-	int		chunk;
 	int		sq;
 	long	last_min;
 
 	n = get_stack_size(stack_a);
-	chunk = 1;
+	*chunk = 1;
 	index = 0;
 	last_min = -2147483649;
 	sq = my_sqrt(n);
 	while (n > 0)
 	{
-		head = stack_a;
-		min = find_new_min(head, last_min);
-		while (head)
-		{
-			if (head->value == min)
-			{
-				head->index = index;
-				head->chunk = chunk;
-				break ;
-			}
-			head = head->next;
-		}
-		*chunks_len = chunk;
+		min = find_new_min(stack_a, last_min);
+		find_and_set(stack_a, min, index, *chunk);
 		last_min = min;
 		index++;
 		if (index % sq == 0)
-			chunk++;
+			(*chunk)++;
 		n--;
 	}
 }

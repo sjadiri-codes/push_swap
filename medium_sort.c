@@ -1,24 +1,15 @@
 #include "push_swap.h"
 
-static int	chunk_found_in_stack(t_stack *stack_a, int chunk)
-{
-	while (stack_a)
-	{
-		if (stack_a->chunk == chunk)
-			return (1);
-		stack_a = stack_a->next;
-	}
-	return (0);
-}
-
 static void	push_chunks(t_stack **st_a, t_stack **st_b, int len, t_counter *ops)
 {
 	int	chunk;
+	int	size;
 
 	chunk = 1;
 	while (chunk <= len)
 	{
-		while (1)
+		size = get_stack_size(*st_a);
+		while (size-- > 0)
 		{
 			if ((*st_a)->chunk == chunk)
 			{
@@ -32,10 +23,24 @@ static void	push_chunks(t_stack **st_a, t_stack **st_b, int len, t_counter *ops)
 				printf("ra\n");
 				(ops->ra)++;
 			}
-			if (!chunk_found_in_stack(*st_a, chunk))
-				break ;
 		}
 		chunk++;
+	}
+}
+
+static void	check_index(t_stack **stack_b, int index, int b_len, t_counter *ops)
+{
+	if (index > b_len / 2)
+	{
+		reverse_rotate_b(stack_b);
+		mini_printf("rrb\n");
+		(ops->rrb)++;
+	}
+	else
+	{
+		rotate_b(stack_b);
+		mini_printf("rb\n");
+		(ops->rb)++;
 	}
 }
 
@@ -53,29 +58,16 @@ static void	ret_to_stack_a(t_stack **stack_a, t_stack *stack_b, t_counter *ops)
 		max_num = get_max_number(stack_b);
 		index = get_index(stack_b, max_num);
 		while (stack_b->value != max_num)
-		{
-			if (index > b_len / 2)
-			{
-				reverse_rotate_b(&stack_b);
-				printf("rrb\n");
-				(ops->rrb)++;
-			}
-			else
-			{
-				rotate_b(&stack_b);
-				printf("rb\n");
-				(ops->rb)++;
-			}
-		}
+			check_index(&stack_b, index, b_len, ops);
 		push_a(stack_a, &stack_b);
-		printf("pa\n");
+		mini_printf("pa\n");
 		(ops->pa)++;
 	}
 	while (stack_b)
 	{
 		(ops->pa)++;
 		push_a(stack_a, &stack_b);
-		printf("pa\n");
+		mini_printf("pa\n");
 	}
 }
 
@@ -84,6 +76,8 @@ void	medium_sort(t_stack **stack_a, t_counter *ops)
 	t_stack	*stack_b;
 	int		chunks_len;
 
+	if (!stack_a)
+		return ;
 	stack_b = NULL;
 	if (compute_disorder(*stack_a) == 0)
 		return ;

@@ -84,14 +84,15 @@ size_t	get_stack_size(t_stack *stack);
 int		get_min_number(t_stack *stack);
 int		get_max_number(t_stack *stack);
 int		get_index(t_stack *stack_a, int num);
+int		get_total_ops(t_counter *ops);
 
 int		check_sorting(t_stack *stack_a);
 int		my_sqrt(size_t n);
+int		is_equal(char *s1, char *s2);
 
 void	set_counters(t_counter *counter);
 void	set_flags(t_flags *flags);
 void	parse_inputs(t_stack **stack_a, int start, int argc, char **argv);
-int		check_flags(t_flags *flags, char **argv);
 int		check_duplicate(t_stack *stack_a);
 void	ft_error(void);
 
