@@ -1,11 +1,11 @@
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall
+CFLAGS = -Wall -Wextra -Werror
 
-SRCS =	operations/push.c operations/swap.c operations/rotate.c operations/reverse_rotate.c \
-		split.c init_indexes_chunks.c \
-		utils/utils1.c utils/utils2.c utils/utils3.c utils/utils4.c \
-		simple_sort.c medium_sort.c adaptive.c\
+SRCS =	push.c swap.c rotate.c reverse_rotate.c \
+		compute_disorder.c split.c set_indexes_chunks.c \
+		simple_algo.c medium_algo.c complex_algo.c adaptive.c \
+		utils1.c utils2.c utils3.c utils4.c \
 		parsing.c mini_printf.c \
 
 OBJS = $(SRCS:.c=.o)
@@ -13,7 +13,7 @@ OBJS = $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME) : $(OBJS)
-	$(CC) $(OBJS) main.c -o $(NAME) -g
+	$(CC) $(OBJS) main.c -o $(NAME)
 
 %.o : %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
