@@ -18,14 +18,6 @@
 # include <stdarg.h>
 # include <limits.h>
 
-typedef struct s_stack
-{
-	int				value;
-	int				index;
-	int				chunk;
-	struct s_stack	*next;
-}	t_stack;
-
 typedef struct s_counter
 {
 	int	sa;
@@ -55,6 +47,14 @@ typedef struct s_flags
 	int				bench;
 }	t_flags;
 
+typedef struct s_stack
+{
+	int				value;
+	int				index;
+	int				chunk;
+	struct s_stack	*next;
+}	t_stack;
+
 void	parse_inputs(t_stack **stack_a, int start, int argc, char **argv);
 int		mini_printf(int fd, const char *fmt, ...);
 void	simple_sort(t_stack **stack_a, t_counter *ops);
@@ -64,21 +64,17 @@ void	complex_sort(t_stack **stack_a, t_counter *ops);
 void	set_indexes_and_chunks(t_stack *stack_a, int *chunk);
 void	adaptive_sort(t_stack **stack_a, t_counter *ops, double disorder);
 
-void	swap(t_stack **top);
 void	swap_swap(t_stack **stack_a, t_stack **stack_b);
 void	swap_a(t_stack **stack_a);
 void	swap_b(t_stack **stack_b);
 
-void	push(t_stack **stack, t_stack *node);
 void	push_b(t_stack **stack_a, t_stack **stack_b);
 void	push_a(t_stack **stack_a, t_stack **stack_b);
 
-void	rotate(t_stack **stack);
 void	rotate_a(t_stack **stack_a);
 void	rotate_b(t_stack **stack_b);
 void	rotate_rotate(t_stack **stack_a, t_stack **stack_b);
 
-void	reverse_rotate(t_stack **stack);
 void	reverse_rotate_a(t_stack **stack_a);
 void	reverse_rotate_b(t_stack **stack_b);
 void	reverse_rotate_rotate(t_stack **stack_a, t_stack **stack_b);

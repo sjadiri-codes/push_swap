@@ -1,4 +1,5 @@
 NAME = push_swap
+BONUS_NAME = checker
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
@@ -10,19 +11,29 @@ SRCS =	push.c swap.c rotate.c reverse_rotate.c \
 
 OBJS = $(SRCS:.c=.o)
 
+BONUS_SRCS = split_bonus.c parsing_bonus.c compute_disorder_bonus.c \
+		swap_bonus.c push_bonus.c rotate_bonus.c reverse_rotate_bonus.c \
+		get_next_line_bonus.c get_next_line_utils_bonus.c \
+		utils1_bonus.c utils2_bonus.c \
+
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
+
 all: $(NAME)
 
 $(NAME) : $(OBJS)
-	$(CC) $(OBJS) main.c -o $(NAME)
+	$(CC) $(OBJS) push_swap.c -o $(NAME)
 
-%.o : %.c push_swap.h
+bonus : $(BONUS_OBJS)
+	$(CC) $(BONUS_OBJS) checker.c -o $(BONUS_NAME)
+
+%.o : %.c checker.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean :
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(BONUS_OBJS)
 
 fclean : clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS_NAME)
 
 re : fclean all
 

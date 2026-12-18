@@ -29,11 +29,11 @@ static void	push_chunks(t_stack **stack_a, t_stack **stack_b, t_counter *ops,
 	int	len;
 	int	chunk;
 
-	chunk = 1;
-	while (chunk <= chunks_len)
+	chunk = 0;
+	while (++chunk <= chunks_len)
 	{
 		len = get_stack_size(*stack_a);
-		while (len)
+		while (len--)
 		{
 			if ((*stack_a)->chunk == chunk)
 			{
@@ -49,9 +49,7 @@ static void	push_chunks(t_stack **stack_a, t_stack **stack_b, t_counter *ops,
 			}
 			if (!found_chunk(*stack_a, chunk))
 				break ;
-			len--;
 		}
-		chunk++;
 	}
 }
 

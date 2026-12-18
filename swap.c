@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	swap(t_stack **top)
+static void	swap(t_stack **top)
 {
 	t_stack	*tmp;
 
